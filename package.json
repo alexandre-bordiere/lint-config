@@ -1,0 +1,40 @@
+{
+  "name": "@alexandre-bordiere/lint-config",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alexandre-bordiere/lint-config"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    "./oxfmt": {
+      "default": "./dist/oxfmt.config.js",
+      "types": "./dist/oxfmt.config.d.ts"
+    },
+    "./oxlint": {
+      "default": "./dist/oxlint.config.js",
+      "types": "./dist/oxlint.config.d.ts"
+    },
+    "./oxlint/react": {
+      "default": "./dist/oxlint.react.config.js",
+      "types": "./dist/oxlint.react.config.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsrs",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "prepublishOnly": "bun run build"
+  },
+  "peerDependencies": {
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "tsrs": "^7.1.0"
+  }
+}
